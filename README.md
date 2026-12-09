@@ -77,6 +77,10 @@ docker compose logs -f employee-api
 | Health Check | http://localhost:8080/actuator/health |
 | API REST | http://localhost:8080/api/employees |
 
+# Postman
+Employee API-TEST.postman_collection.json
+
+
 ## Base de datos
 
 - Motor: MySQL 8.0.
@@ -135,3 +139,4 @@ En Windows PowerShell:
 
 Proyecto desarrollo Empleados test. Saul Ramirez Rojo
 !Gracias de antemano!
+
