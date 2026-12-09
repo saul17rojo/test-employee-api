@@ -6,10 +6,15 @@ spring:
     name: employee-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/employee_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: Rojo1792
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/employee_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      max-lifetime: 1500000
+      idle-timeout: 600000
+      connection-timeout: 30000
+      validation-timeout: 5000
 
   jpa:
     open-in-view: false
