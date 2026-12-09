@@ -18,6 +18,11 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import com.test.employees.test.employess.utils.ApiConstants;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 @RestController
 @RequestMapping("/api/employees")
 public class EmployeeController {
@@ -34,11 +39,35 @@ public class EmployeeController {
             @ApiResponse(responseCode = "200", description = ApiConstants.GET_ALL_OK),
             @ApiResponse(responseCode = "500", description = ApiConstants.ERROR_500)
     })
+
     @GetMapping
     public ResponseEntity<List<EmployeeResponseDTO>> findAll() {
+
         return ResponseEntity.ok(employeeService.findAll());
     }
+    @Operation(
+            summary = "Get employees with pagination",
+            description = "Returns employees using pagination and sorting"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Employees retrieved successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @GetMapping("/page")
+    public ResponseEntity<Page<EmployeeResponseDTO>> findAllPaginated(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
 
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return ResponseEntity.ok(employeeService.findAll(pageable));
+    }
 
     @Operation(summary = ApiConstants.GET_BY_ID_SUMMARY, description = ApiConstants.GET_BY_ID_DESC)
     @ApiResponses(value = {

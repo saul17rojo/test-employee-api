@@ -7,11 +7,16 @@ import com.test.employees.test.employess.mapper.EmployeeMapper;
 import com.test.employees.test.employess.model.Employee;
 import com.test.employees.test.employess.repository.EmployeeRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 @Transactional
@@ -35,6 +40,14 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .stream()
                 .map(employeeMapper::toResponseDTO)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<EmployeeResponseDTO> findAll(Pageable pageable) {
+
+        return employeeRepository.findAll(pageable)
+                .map(employeeMapper::toResponseDTO);
     }
 
     @Override
