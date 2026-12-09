@@ -32,7 +32,7 @@ public class EmployeeRequestDTO {
 
     @NotNull(message = "Age is required")
     @Min(value = 18, message = "Minimum age is 18")
-    @Max(value = 80, message = "Maximum age is 100")
+    @Max(value = 80, message = "Maximum age is 80")
     private Integer age;
 
     @NotBlank(message = "Gender is required")
