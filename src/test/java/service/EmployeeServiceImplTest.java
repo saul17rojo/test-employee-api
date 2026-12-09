@@ -4,6 +4,7 @@ package service;
 
 import com.test.employees.test.employess.dto.EmployeeRequestDTO;
 import com.test.employees.test.employess.dto.EmployeeResponseDTO;
+import com.test.employees.test.employess.dto.EmployeePatchDTO;
 import com.test.employees.test.employess.exception.EmployeeNotFoundException;
 import com.test.employees.test.employess.mapper.EmployeeMapper;
 import com.test.employees.test.employess.model.Employee;
@@ -328,5 +329,69 @@ class EmployeeServiceImplTest {
 
         verify(employeeRepository, times(1))
                 .saveAll(List.of(employee1, employee2));
+    }
+
+    // TEST PATCH 1
+    @Test
+    void patchShouldUpdateOnlyProvidedFields() {
+
+        Long id = 3L;
+
+        Employee existingEmployee = new Employee();
+        existingEmployee.setFirstName("Carlos");
+        existingEmployee.setPosition("Java Developer");
+        existingEmployee.setAge(28);
+
+        EmployeePatchDTO patchDTO = new EmployeePatchDTO();
+        patchDTO.setPosition("Java Senior");
+
+        EmployeeResponseDTO responseDTO = new EmployeeResponseDTO();
+
+        when(employeeRepository.findById(id))
+                .thenReturn(Optional.of(existingEmployee));
+
+        when(employeeRepository.save(existingEmployee))
+                .thenReturn(existingEmployee);
+
+        when(employeeMapper.toResponseDTO(existingEmployee))
+                .thenReturn(responseDTO);
+
+        EmployeeResponseDTO result = employeeService.patch(id, patchDTO);
+
+        assertNotNull(result);
+        assertEquals("Java Senior", existingEmployee.getPosition());
+        assertEquals("Carlos", existingEmployee.getFirstName());
+        assertEquals(28, existingEmployee.getAge());
+
+        verify(employeeRepository, times(1)).findById(id);
+        verify(employeeRepository, times(1)).save(existingEmployee);
+        verify(employeeMapper, times(1)).toResponseDTO(existingEmployee);
+    }
+
+    // TEST PATCH 2
+    @Test
+    void patchShouldThrowExceptionWhenEmployeeDoesNotExist() {
+
+        Long id = 999L;
+
+        EmployeePatchDTO patchDTO = new EmployeePatchDTO();
+        patchDTO.setPosition("Java Senior");
+
+        when(employeeRepository.findById(id))
+                .thenReturn(Optional.empty());
+
+        EmployeeNotFoundException exception = assertThrows(
+                EmployeeNotFoundException.class,
+                () -> employeeService.patch(id, patchDTO)
+        );
+
+        assertEquals(
+                "Employee not found with id: 999",
+                exception.getMessage()
+        );
+
+        verify(employeeRepository, times(1)).findById(id);
+        verify(employeeRepository, never()).save(any());
+        verify(employeeMapper, never()).toResponseDTO(any());
     }
 }

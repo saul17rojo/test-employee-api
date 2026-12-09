@@ -1,5 +1,6 @@
 package com.test.employees.test.employess.service;
 
+import com.test.employees.test.employess.dto.EmployeePatchDTO;
 import com.test.employees.test.employess.dto.EmployeeRequestDTO;
 import com.test.employees.test.employess.dto.EmployeeResponseDTO;
 import com.test.employees.test.employess.exception.EmployeeNotFoundException;
@@ -15,8 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 @Service
 @Transactional
@@ -111,9 +110,54 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public EmployeeResponseDTO patch(Long id, EmployeePatchDTO dto) {
+
+        Employee existingEmployee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException(id));
+
+        if (dto.getFirstName() != null) {
+            existingEmployee.setFirstName(dto.getFirstName());
+        }
+
+        if (dto.getMiddleName() != null) {
+            existingEmployee.setMiddleName(dto.getMiddleName());
+        }
+
+        if (dto.getPaternalLastName() != null) {
+            existingEmployee.setPaternalLastName(dto.getPaternalLastName());
+        }
+
+        if (dto.getMaternalLastName() != null) {
+            existingEmployee.setMaternalLastName(dto.getMaternalLastName());
+        }
+
+        if (dto.getAge() != null) {
+            existingEmployee.setAge(dto.getAge());
+        }
+
+        if (dto.getGender() != null) {
+            existingEmployee.setGender(dto.getGender());
+        }
+
+        if (dto.getBirthDate() != null) {
+            existingEmployee.setBirthDate(dto.getBirthDate());
+        }
+
+        if (dto.getPosition() != null) {
+            existingEmployee.setPosition(dto.getPosition());
+        }
+
+        Employee updatedEmployee = employeeRepository.save(existingEmployee);
+
+        return employeeMapper.toResponseDTO(updatedEmployee);
+    }
+
+    @Override
     public void delete(Long id) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException(id));
         employeeRepository.delete(employee);
     }
+
+
 }

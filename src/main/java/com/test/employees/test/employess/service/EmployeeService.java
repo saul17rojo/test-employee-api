@@ -10,6 +10,8 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.test.employees.test.employess.dto.EmployeePatchDTO;
+
 public interface EmployeeService {
 
     List<EmployeeResponseDTO> findAll();
@@ -27,4 +29,6 @@ public interface EmployeeService {
     EmployeeResponseDTO update(Long id, EmployeeRequestDTO employee);
 
     void delete(Long id);
+
+    EmployeeResponseDTO patch(Long id, EmployeePatchDTO dto);
 }

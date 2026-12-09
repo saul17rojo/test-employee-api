@@ -1,6 +1,7 @@
 package com.test.employees.test.employess.controller;
 
 
+import com.test.employees.test.employess.dto.EmployeePatchDTO;
 import com.test.employees.test.employess.dto.EmployeeRequestDTO;
 import com.test.employees.test.employess.dto.EmployeeResponseDTO;
 import com.test.employees.test.employess.exception.EmployeeNotFoundException;
@@ -132,6 +133,23 @@ public class EmployeeController {
         return ResponseEntity.ok(updatedEmployee);
     }
 
+
+    @Operation(
+            summary = "Partially update an employee",
+            description = "Updates only the fields provided"
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employee updated successfully"),
+            @ApiResponse(responseCode = "404", description = ApiConstants.GET_BY_ID_404),
+            @ApiResponse(responseCode = "500", description = ApiConstants.ERROR_500)
+    })
+    @PatchMapping("/{id}")
+    public ResponseEntity<EmployeeResponseDTO> patch(
+            @PathVariable Long id,
+            @RequestBody EmployeePatchDTO employeeDTO) {
+
+        return ResponseEntity.ok(employeeService.patch(id, employeeDTO));
+    }
 
     @Operation(summary = ApiConstants.DELETE_SUMMARY, description = ApiConstants.DELETE_DESC)
     @ApiResponses(value = {
