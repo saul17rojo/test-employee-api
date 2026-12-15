@@ -1,0 +1,1501 @@
+{
+  "info": {
+    "_postman_id": "8715cfdd-d2a3-4d6f-b031-f0d6cfb4bdf5",
+    "name": "Employee API-TEST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49006041",
+    "_collection_link": "https://go.postman.co/collection/49006041-8715cfdd-d2a3-4d6f-b031-f0d6cfb4bdf5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "employees",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "Get employee by ID",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2970"
+                        }
+                      ]
+                    },
+                    "description": "Retrieves an employee using their unique ID"
+                  },
+                  "response": [
+                    {
+                      "name": "Employee retrieved successfully",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Employee not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update an employee",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2970"
+                        }
+                      ]
+                    },
+                    "description": "Updates the information of an existing employee using their ID"
+                  },
+                  "response": [
+                    {
+                      "name": "Employee updated successfully",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Invalid employee data",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Employee not found",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete an employee",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2970"
+                        }
+                      ]
+                    },
+                    "description": "Deletes an existing employee using their unique ID"
+                  },
+                  "response": [
+                    {
+                      "name": "Employee deleted successfully",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "No Content",
+                      "code": 204,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    },
+                    {
+                      "name": "Employee not found",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                },
+                {
+                  "name": "Partially update an employee",
+                  "request": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 2076,\n  \"gender\": \"string\",\n  \"birthDate\": \"2020-08-25\",\n  \"position\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2970"
+                        }
+                      ]
+                    },
+                    "description": "Updates only the fields provided"
+                  },
+                  "response": [
+                    {
+                      "name": "Employee updated successfully",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 2076,\n  \"gender\": \"string\",\n  \"birthDate\": \"2020-08-25\",\n  \"position\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Employee not found",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 2076,\n  \"gender\": \"string\",\n  \"birthDate\": \"2020-08-25\",\n  \"position\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 2076,\n  \"gender\": \"string\",\n  \"birthDate\": \"2020-08-25\",\n  \"position\": \"string\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2970"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "batch",
+              "item": [
+                {
+                  "name": "Create multiple employees",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "[\n  {\n    \"age\": 78,\n    \"birthDate\": \"1964-12-29\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"s\",\n    \"maternalLastName\": \"string\"\n  },\n  {\n    \"age\": 62,\n    \"birthDate\": \"2013-08-24\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"string\",\n    \"maternalLastName\": \"string\"\n  }\n]",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/batch",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        "batch"
+                      ]
+                    },
+                    "description": "Registers multiple employees in a single request"
+                  },
+                  "response": [
+                    {
+                      "name": "Employees created successfully",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "[\n  {\n    \"age\": 78,\n    \"birthDate\": \"1964-12-29\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"s\",\n    \"maternalLastName\": \"string\"\n  },\n  {\n    \"age\": 62,\n    \"birthDate\": \"2013-08-24\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"string\",\n    \"maternalLastName\": \"string\"\n  }\n]",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/batch",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "batch"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                    },
+                    {
+                      "name": "Invalid employee data",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "[\n  {\n    \"age\": 78,\n    \"birthDate\": \"1964-12-29\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"s\",\n    \"maternalLastName\": \"string\"\n  },\n  {\n    \"age\": 62,\n    \"birthDate\": \"2013-08-24\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"string\",\n    \"maternalLastName\": \"string\"\n  }\n]",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/batch",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "batch"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "[\n  {\n    \"age\": 78,\n    \"birthDate\": \"1964-12-29\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"s\",\n    \"maternalLastName\": \"string\"\n  },\n  {\n    \"age\": 62,\n    \"birthDate\": \"2013-08-24\",\n    \"firstName\": \"string\",\n    \"gender\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"position\": \"string\",\n    \"middleName\": \"string\",\n    \"maternalLastName\": \"string\"\n  }\n]",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/batch",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "batch"
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "item": [
+                {
+                  "name": "Search employees by name",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/search?name=string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        "search"
+                      ],
+                      "query": [
+                        {
+                          "key": "name",
+                          "value": "string"
+                        }
+                      ]
+                    },
+                    "description": "Searches employees by first name, middle name, paternal last name, or maternal last name"
+                  },
+                  "response": [
+                    {
+                      "name": "Search completed successfully",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/search?name=string",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "search"
+                          ],
+                          "query": [
+                            {
+                              "key": "name",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/search?name=string",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "search"
+                          ],
+                          "query": [
+                            {
+                              "key": "name",
+                              "value": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "page",
+              "item": [
+                {
+                  "name": "Get employees with pagination",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees/page?page=0&size=10&sortBy=id&direction=asc",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees",
+                        "page"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "0"
+                        },
+                        {
+                          "key": "size",
+                          "value": "10"
+                        },
+                        {
+                          "key": "sortBy",
+                          "value": "id"
+                        },
+                        {
+                          "key": "direction",
+                          "value": "asc"
+                        }
+                      ]
+                    },
+                    "description": "Returns employees using pagination and sorting"
+                  },
+                  "response": [
+                    {
+                      "name": "Employees retrieved successfully",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/page?page=0&size=10&sortBy=id&direction=asc",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "page"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "key": "size",
+                              "value": "10"
+                            },
+                            {
+                              "key": "sortBy",
+                              "value": "id"
+                            },
+                            {
+                              "key": "direction",
+                              "value": "asc"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"totalPages\": 9469,\n  \"totalElements\": 748,\n  \"size\": 6189,\n  \"content\": [\n    {\n      \"id\": 4808,\n      \"firstName\": \"string\",\n      \"middleName\": \"string\",\n      \"paternalLastName\": \"string\",\n      \"maternalLastName\": \"string\",\n      \"age\": 7592,\n      \"gender\": \"string\",\n      \"birthDate\": \"1992-09-12\",\n      \"position\": \"string\",\n      \"registrationDate\": \"2014-03-27T01:07:42.773Z\",\n      \"active\": true\n    },\n    {\n      \"id\": 1073,\n      \"firstName\": \"string\",\n      \"middleName\": \"string\",\n      \"paternalLastName\": \"string\",\n      \"maternalLastName\": \"string\",\n      \"age\": 6408,\n      \"gender\": \"string\",\n      \"birthDate\": \"2010-02-16\",\n      \"position\": \"string\",\n      \"registrationDate\": \"2000-05-23T01:00:26.707Z\",\n      \"active\": true\n    }\n  ],\n  \"number\": 8098,\n  \"sort\": {\n    \"empty\": false,\n    \"sorted\": true,\n    \"unsorted\": false\n  },\n  \"pageable\": {\n    \"offset\": 2502,\n    \"paged\": true,\n    \"pageNumber\": 3992,\n    \"pageSize\": 4610,\n    \"sort\": {\n      \"empty\": true,\n      \"sorted\": true,\n      \"unsorted\": false\n    },\n    \"unpaged\": true\n  },\n  \"numberOfElements\": 7585,\n  \"first\": false,\n  \"last\": false,\n  \"empty\": false\n}"
+                    },
+                    {
+                      "name": "Internal server error",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/employees/page?page=0&size=10&sortBy=id&direction=asc",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "employees",
+                            "page"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "key": "size",
+                              "value": "10"
+                            },
+                            {
+                              "key": "sortBy",
+                              "value": "id"
+                            },
+                            {
+                              "key": "direction",
+                              "value": "asc"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"totalPages\": 9469,\n  \"totalElements\": 748,\n  \"size\": 6189,\n  \"content\": [\n    {\n      \"id\": 4808,\n      \"firstName\": \"string\",\n      \"middleName\": \"string\",\n      \"paternalLastName\": \"string\",\n      \"maternalLastName\": \"string\",\n      \"age\": 7592,\n      \"gender\": \"string\",\n      \"birthDate\": \"1992-09-12\",\n      \"position\": \"string\",\n      \"registrationDate\": \"2014-03-27T01:07:42.773Z\",\n      \"active\": true\n    },\n    {\n      \"id\": 1073,\n      \"firstName\": \"string\",\n      \"middleName\": \"string\",\n      \"paternalLastName\": \"string\",\n      \"maternalLastName\": \"string\",\n      \"age\": 6408,\n      \"gender\": \"string\",\n      \"birthDate\": \"2010-02-16\",\n      \"position\": \"string\",\n      \"registrationDate\": \"2000-05-23T01:00:26.707Z\",\n      \"active\": true\n    }\n  ],\n  \"number\": 8098,\n  \"sort\": {\n    \"empty\": false,\n    \"sorted\": true,\n    \"unsorted\": false\n  },\n  \"pageable\": {\n    \"offset\": 2502,\n    \"paged\": true,\n    \"pageNumber\": 3992,\n    \"pageSize\": 4610,\n    \"sort\": {\n      \"empty\": true,\n      \"sorted\": true,\n      \"unsorted\": false\n    },\n    \"unpaged\": true\n  },\n  \"numberOfElements\": 7585,\n  \"first\": false,\n  \"last\": false,\n  \"empty\": false\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Get all employees",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ]
+                },
+                "description": "Retrieves a list of all registered employees"
+              },
+              "response": [
+                {
+                  "name": "Employees retrieved successfully",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                },
+                {
+                  "name": "Internal server error",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 5771,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 8990,\n    \"gender\": \"string\",\n    \"birthDate\": \"2015-04-29\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2023-02-09T00:02:10.068Z\",\n    \"active\": false\n  },\n  {\n    \"id\": 9267,\n    \"firstName\": \"string\",\n    \"middleName\": \"string\",\n    \"paternalLastName\": \"string\",\n    \"maternalLastName\": \"string\",\n    \"age\": 9285,\n    \"gender\": \"string\",\n    \"birthDate\": \"2016-06-13\",\n    \"position\": \"string\",\n    \"registrationDate\": \"2012-04-04T10:55:24.923Z\",\n    \"active\": false\n  }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Create a new employee",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ]
+                },
+                "description": "Registers a new employee in the system"
+              },
+              "response": [
+                {
+                  "name": "Employee created successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                },
+                {
+                  "name": "Invalid employee data",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                },
+                {
+                  "name": "Internal server error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"age\": 62,\n  \"birthDate\": \"1950-12-25\",\n  \"firstName\": \"string\",\n  \"gender\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"position\": \"string\",\n  \"middleName\": \"string\",\n  \"maternalLastName\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "employees"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 2573,\n  \"firstName\": \"string\",\n  \"middleName\": \"string\",\n  \"paternalLastName\": \"string\",\n  \"maternalLastName\": \"string\",\n  \"age\": 39,\n  \"gender\": \"string\",\n  \"birthDate\": \"1993-04-15\",\n  \"position\": \"string\",\n  \"registrationDate\": \"1992-03-07T15:48:12.110Z\",\n  \"active\": true\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
