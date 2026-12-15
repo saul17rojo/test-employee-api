@@ -135,6 +135,75 @@ En Windows PowerShell:
 .\mvnw.cmd clean test
 ```
 
+
+## Registro de peticiones y respuestas HTTP (Request y Response)
+
+La aplicación implementa un mecanismo centralizado de registro
+de peticiones y respuestas HTTP mediante `OncePerRequestFilter`
+de Spring Framework.
+
+Esta implementación permite mejorar la trazabilidad, el monitoreo
+y el diagnóstico de errores de las operaciones de la API REST.
+
+### Información de la petición (Request)
+
+- Método HTTP (HTTP Method).
+- URI del recurso solicitado (Request URI).
+- Tipo de contenido (Content-Type).
+- Información del cliente (User-Agent).
+- Identificador de correlación (X-Correlation-ID).
+
+### Información de la respuesta (Response)
+
+- Código de estado HTTP (HTTP Status).
+- Tipo de contenido de la respuesta (Response Content-Type).
+- Tiempo de ejecución en milisegundos (Execution Time).
+- Identificador de correlación (X-Correlation-ID).
+
+### Consideraciones de seguridad
+
+- Se excluyen encabezados sensibles como Authorization y Cookie.
+- Los encabezados ausentes se registran con el valor N/A.
+- Se sanitizan los caracteres de control para prevenir la
+  manipulación de los registros (Log Injection).
+- Los valores de los encabezados registrados se limitan
+  a un máximo de 256 caracteres.
+- No se registran los cuerpos de las peticiones y respuestas
+  para proteger los datos personales de los empleados.
+
+### Registro HTTP
+
+```text
+========== HTTP REQUEST ==========
+HTTP Method: GET
+Request URI: /api/employees
+Content-Type: application/json
+User-Agent: Employee-Postman-Test
+X-Correlation-ID: EMP-001
+
+========== HTTP RESPONSE =========
+Request URI: /api/employees
+X-Correlation-ID: EMP-001
+HTTP Status: 200
+Response Content-Type: application/json
+Execution Time: 492 ms
+==================================
+```
+
+### Consultar los logs de la aplicación
+
+Para visualizar losg en tiempo real
+```bash
+docker logs -f employee-api
+```
+
+Registros del filtro HTTP
+desde PowerShell:
+
+```powershell
+docker logs --tail 300 employee-api 2>&1 | Select-String "RequestLoggingFilter"
+```
+
 ## Autor
 
 Proyecto desarrollo Empleados test. Saul Ramirez Rojo
